@@ -157,6 +157,12 @@ export interface CopilotSettings {
   quickCommandIncludeNoteContext: boolean;
   /** Automatically add text selections to chat context */
   autoIncludeTextSelection: boolean;
+  /** Allow running Agents without Copilot Plus when configured */
+  allowNonPlusAgents: boolean;
+  /** Preferred backend for agents when allowNonPlusAgents is enabled: 'brevilabs' | 'openai' | 'google' | 'auto' */
+  agentBackendPreference: string;
+  /** Soft token limit per agent run to avoid runaway costs */
+  agentPerRunTokenLimit: number;
 }
 
 export const settingsStore = createStore();
@@ -424,6 +430,23 @@ export function sanitizeSettings(settings: CopilotSettings): CopilotSettings {
   if (typeof sanitizedSettings.autoIncludeTextSelection !== "boolean") {
     sanitizedSettings.autoIncludeTextSelection = DEFAULT_SETTINGS.autoIncludeTextSelection;
   }
+
+  // Ensure allowNonPlusAgents has default
+  if (typeof sanitizedSettings.allowNonPlusAgents !== "boolean") {
+    sanitizedSettings.allowNonPlusAgents = DEFAULT_SETTINGS.allowNonPlusAgents;
+  }
+
+  // Ensure agentBackendPreference has default
+  if (typeof sanitizedSettings.agentBackendPreference !== "string") {
+    sanitizedSettings.agentBackendPreference = DEFAULT_SETTINGS.agentBackendPreference;
+  }
+
+  // Ensure agentPerRunTokenLimit has default numeric value
+  const agentPerRunTokenLimit = Number((settingsToSanitize as any).agentPerRunTokenLimit);
+  sanitizedSettings.agentPerRunTokenLimit =
+    isNaN(agentPerRunTokenLimit) || agentPerRunTokenLimit <= 0
+      ? DEFAULT_SETTINGS.agentPerRunTokenLimit
+      : agentPerRunTokenLimit;
 
   // Ensure defaultSendShortcut has a valid value
   if (!Object.values(SEND_SHORTCUT).includes(sanitizedSettings.defaultSendShortcut)) {

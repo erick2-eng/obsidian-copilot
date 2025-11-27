@@ -2,6 +2,8 @@
 
 This directory contains the refactored chain runner system for Obsidian Copilot, providing multiple chain execution strategies with different tool calling approaches.
 
+> NOTE (custom fork): This fork adds an opt-in flow to allow running the autonomous agent using alternative LLM backends (for example OpenAI or Google/Gemini) when the proprietary Brevilabs backend is not available. The setting `allowNonPlusAgents` enables prompt-based fallbacks for some Plus-only tools. These fallbacks approximate tool behavior via LLM prompts and may differ from the original Brevilabs tool responses; they are intended as a practical way to run agents without a Copilot Plus license. Monitor API usage and costs when using these features.
+
 ## Overview
 
 The chain runner system provides two distinct tool calling approaches:

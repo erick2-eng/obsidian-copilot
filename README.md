@@ -22,22 +22,32 @@ The Ultimate AI Assistant for Your Second Brain
   </a>
 </p>
 
-
 ## The What
 
-*Copilot for Obsidian* is your in‑vault AI assistant with chat-based vault search, web and YouTube support, powerful context processing, and ever-expanding agentic capabilities within Obsidian's highly customizable workspace - all while keeping your data under **your** control.
+_Copilot for Obsidian_ is your in‑vault AI assistant with chat-based vault search, web and YouTube support, powerful context processing, and ever-expanding agentic capabilities within Obsidian's highly customizable workspace - all while keeping your data under **your** control.
+
+## Note about this Fork
+
+This repository in your workspace has been customized to make it easier to run the agent features without relying exclusively on the Copilot Plus (Brevilabs) backend. Changes in this fork include:
+
+- An opt-in setting (`allowNonPlusAgents`) that lets the plugin attempt to run agents using alternative LLM providers (e.g., OpenAI or Gemini) when Brevilabs is not available.
+- Prompt-based fallbacks for some Plus-only tools (for example `webSearch`) that use your configured OpenAI key to generate summaries when a proprietary backend request fails.
+- New settings to configure preferred agent backend and per-run token limits to help control cost.
+
+Important: these fallbacks are prompt-based approximations and may not return verified URLs or the same tool-level functionality provided by the proprietary backend. Monitor API usage and costs when enabling these features.
 
 ## The Why
+
 Today's AI giants want **you trapped**: your data on their servers, prompts locked to their models, and switching costs that keep you paying. When they change pricing, shut down features, or terminate your account, you lose everything you built.
 
-We are building the opposite. Our goal is to create a portable agentic experience with no provider lock-in. **Data is always yours.** Use whatever LLM you like. Imagine that a brand new model drops, you run it on your own hardware, and it already knows about you (*long-term memory*), knows how to run *the same commands and tools* you have defined over time (as just markdown files), and becomes the thought partner and assistant that you *own*. This is AI that grows with you, not a subscription you're hostage to.
+We are building the opposite. Our goal is to create a portable agentic experience with no provider lock-in. **Data is always yours.** Use whatever LLM you like. Imagine that a brand new model drops, you run it on your own hardware, and it already knows about you (_long-term memory_), knows how to run _the same commands and tools_ you have defined over time (as just markdown files), and becomes the thought partner and assistant that you _own_. This is AI that grows with you, not a subscription you're hostage to.
 
 This is the future we believe in. If you share this vision, please support this project!
 
 ## Key Features
 
 - **🔒 Your data is 100% yours**: Local search and storage, and full control of your data if you use self-hosted models.
-- **🧠 Bring Your Own Model**: Tap any OpenAI-compatible or local model to uncover insights, spark connections, and create content. 
+- **🧠 Bring Your Own Model**: Tap any OpenAI-compatible or local model to uncover insights, spark connections, and create content.
 - **🖼️ Multimedia understanding**: Drop in webpages, YouTube videos, images, PDFs, EPUBS, or real-time web search for quick insights.
 - **🔍 Smart Vault Search**: Search your vault with chat, no setup required. Embeddings are optional. Copilot delivers results right away.
 - **✍️ Composer and Quick Commands**: Interact with your writing with chat, apply changes with 1 click.
@@ -96,12 +106,13 @@ Read the [Changelog](https://github.com/logancyang/obsidian-copilot/releases/tag
 
 **Copilot Plus/Believer**
 
-1. Copy your license key at your [dashboard](https://www.obsidiancopilot.com/en/dashboard). *Don’t forget to join our wonderful Discord community!*
+1. Copy your license key at your [dashboard](https://www.obsidiancopilot.com/en/dashboard). _Don’t forget to join our wonderful Discord community!_
 2. Go to **Obsidian → Settings → Copilot → Basic** and paste the key into in the **Copilot Plus** card.
 
 ## Usage
 
 ### Table of Contents
+
 - [Free User](#free-user)
   - [Chat Mode](#chat-mode-reference-notes-and-discuss-ideas-with-copilot)
   - [Vault QA Mode](#vault-qa-mode-chat-with-your-entire-vault)
@@ -124,7 +135,8 @@ Use `@` to add context and chat with your note.
 </p>
 
 Ask Copilot:
-  > *Summarize [[Q3 Retrospective]] and identify the top 3 action items for Q4 based on the notes in {01-Projects}.*
+
+> _Summarize [[Q3 Retrospective]] and identify the top 3 action items for Q4 based on the notes in {01-Projects}._
 
 <p align="center">
     <img src="./images/Chat-Mode.png" alt="Chat Mode" width="700">
@@ -133,14 +145,15 @@ Ask Copilot:
 #### **Vault QA Mode: chat with your entire vault**
 
 Ask Copilot:
-  > *What are the recurring themes in my research regarding the intersection of AI and SaaS?*
 
+> _What are the recurring themes in my research regarding the intersection of AI and SaaS?_
 
 <p align="center">
     <img src="./images/Vault-Mode.png" alt="Vault Mode" width="700">
 </p>
 
 #### Copilot's Command Palette
+
 Copilot's Command Palette puts powerful AI capabilities at your fingertips. Access all commands in chat window via `/` or via
 right-click menu on selected text.
 
@@ -156,11 +169,9 @@ Select text and add it to context. Recommend shortcut: `ctrl/cmd + L`
 
 Select text and apply action without opening chat. Recommend shortcut: `ctrl/cmd + K`
 
-
 <p align="center">
     <img src="./images/Quick-Command.png" alt="Quick Command" width="700">
 </p>
-
 
 **Edit and Apply with One Click**
 
@@ -204,7 +215,7 @@ Copilot Plus brings powerful AI agentic capabilities, context-aware actions and 
 
 In agent mode, ask copilot:
 
-  > *What did I do last week?*
+> _What did I do last week?_
 
 <p align="center">
     <img src="./images/Time-Based-Queries.png" alt="Time-Based Queries" width="700">
@@ -216,7 +227,7 @@ Copilot's agent automatically calls the right tools—no manual commands needed.
 
 Ask Copilot in agent mode:
 
-  > *Research web and my vault and draft a note on AI SaaS onboarding best practices.*
+> _Research web and my vault and draft a note on AI SaaS onboarding best practices._
 
 <p align="center">
     <img src="./images/Agent-Mode.png" alt="Agent Mode" width="700">
@@ -228,7 +239,7 @@ Copilot can analyze images embedded in your notes—from wireframes and diagrams
 
 Ask Copilot to analyze your wireframes:
 
-  > *Analyze the wireframe in [[UX Design - Mobile App Wireframes]] and suggest improvements for the navigation flow.*
+> _Analyze the wireframe in [[UX Design - Mobile App Wireframes]] and suggest improvements for the navigation flow._
 
 <p align="center">
     <img src="./images/Note-Image.png" alt="Image Understanding" width="700">
@@ -236,13 +247,11 @@ Ask Copilot to analyze your wireframes:
 
 #### **One Prompt, Every Source—Instant Summaries from PDFs, Videos, and Web**
 
-
 In agent mode, ask Copilot
 
-  > *Compare the information about [Agent Memory] from this youtube video: [URL], this PDF [file], and @web[search results]. Start with your
+> \*Compare the information about [Agent Memory] from this youtube video: [URL], this PDF [file], and @web[search results]. Start with your
+
      conclusion in bullet points in your response*
-
-
 
 <p align="center">
     <img src="./images/One-Prompt-Every-Source.png" alt="One Prompt, Every Source" width="700">

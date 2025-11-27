@@ -284,7 +284,6 @@ const webSearchTool = createTool({
     try {
       // Get standalone question considering chat history
       const standaloneQuestion = await getStandaloneQuestion(query, chatHistory);
-
       const response = await BrevilabsClient.getInstance().webSearch(standaloneQuestion);
       const citations = response.response.citations || [];
 
@@ -306,6 +305,46 @@ const webSearchTool = createTool({
       return JSON.stringify(formattedResults);
     } catch (error) {
       console.error(`Error processing web search query ${query}:`, error);
+      // Fallback: if user enabled non-plus agents and OpenAI key is present, use OpenAI prompt-based summary
+      try {
+        const settings = getSettings();
+        if (settings.allowNonPlusAgents && settings.openAIApiKey) {
+          const standaloneQuestion = await getStandaloneQuestion(query, chatHistory);
+          const prompt = `You are a web-research assistant. Given the user question below, produce a concise summary of likely authoritative information and list suggested URLs and sources the user should check. Be explicit about uncertainty.\n\nQuestion:\n${standaloneQuestion}`;
+
+          const openAiRes = await fetch("https://api.openai.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${settings.openAIApiKey}`,
+            },
+            body: JSON.stringify({
+              model: "gpt-4o-mini",
+              messages: [
+                { role: "system", content: "You are a web research assistant." },
+                { role: "user", content: prompt },
+              ],
+              max_tokens: 800,
+            }),
+          });
+
+          if (openAiRes.ok) {
+            const data = await openAiRes.json();
+            const content = data.choices?.[0]?.message?.content || "";
+            const formattedResults = [
+              {
+                type: "web_search",
+                content,
+                citations: [],
+                instruction: getWebSearchCitationInstructions(),
+              },
+            ];
+            return JSON.stringify(formattedResults);
+          }
+        }
+      } catch (fallbackError) {
+        console.error("Fallback web search failed:", fallbackError);
+      }
       return "";
     }
   },

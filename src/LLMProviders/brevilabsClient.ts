@@ -108,10 +108,16 @@ export class BrevilabsClient {
 
   private checkLicenseKey() {
     if (!getSettings().plusLicenseKey) {
-      new Notice(
-        "Copilot Plus license key not found. Please enter your license key in the settings."
-      );
-      throw new Error("License key not initialized");
+      // Do not throw here: allow using alternative providers (OpenAI / Google/Gemini)
+      // when the user provides their own provider API keys in settings.
+      try {
+        new Notice(
+          "Copilot Plus license key not found. Continuing with configured provider API keys (OpenAI/Gemini if configured). If you need Copilot Plus-only features, provide a license key."
+        );
+      } catch {
+        // ignore UI errors
+      }
+      return;
     }
   }
 

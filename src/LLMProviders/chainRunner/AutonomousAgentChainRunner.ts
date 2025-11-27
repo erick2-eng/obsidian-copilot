@@ -235,9 +235,21 @@ ${params}
     let fullAIResponse = "";
     let responseMetadata: ResponseMetadata | undefined;
 
+    const settings = getSettings();
     const isPlusUser = await checkIsPlusUser({
       isAutonomousAgent: true,
     });
+
+    // Allow agents to run without Copilot Plus when explicitly enabled and an alternative provider key exists
+    const allowNonPlusViaSettings =
+      !!settings.allowNonPlusAgents &&
+      (() => {
+        const pref = (settings.agentBackendPreference || "auto").toLowerCase();
+        if (pref === "openai") return !!settings.openAIApiKey;
+        if (pref === "google") return !!settings.googleApiKey;
+        // auto: accept if any known key is present
+        return !!settings.openAIApiKey || !!settings.googleApiKey || !!settings.openRouterAiApiKey;
+      })();
 
     // Use model adapter for clean model-specific handling
     const chatModel = this.chainManager.chatModelManager.getChatModel();
@@ -250,7 +262,7 @@ ${params}
     // Create ThinkBlockStreamer to manage all content and errors
     const thinkStreamer = new ThinkBlockStreamer(updateCurrentAiMessage, adapter, excludeThinking);
 
-    if (!isPlusUser) {
+    if (!isPlusUser && !allowNonPlusViaSettings) {
       await this.handleError(
         new Error("Invalid license key"),
         thinkStreamer.processErrorChunk.bind(thinkStreamer)
@@ -265,6 +277,12 @@ ${params}
         addMessage,
         updateCurrentAiMessage,
         undefined // no sources
+      );
+    }
+
+    if (!isPlusUser && allowNonPlusViaSettings) {
+      logWarn(
+        "Running Autonomous Agent without Copilot Plus using configured alternative provider keys."
       );
     }
 

@@ -833,6 +833,12 @@ export const DEFAULT_SETTINGS: CopilotSettings = {
   quickCommandModelKey: undefined,
   quickCommandIncludeNoteContext: true,
   autoIncludeTextSelection: false,
+  // Allow running agents without Copilot Plus when explicitly enabled and keys provided
+  allowNonPlusAgents: false,
+  // Preferred backend for agents when allowNonPlusAgents is enabled
+  agentBackendPreference: "auto",
+  // Soft token limit per agent run to avoid runaway costs
+  agentPerRunTokenLimit: 20000,
 };
 
 export const EVENT_NAMES = {
